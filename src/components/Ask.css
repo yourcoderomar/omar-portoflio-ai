@@ -1,0 +1,301 @@
+.ask {
+  --orb-top: max(0px, 14dvh - 70px); /* 70px is about the space the nav takes */
+  --orb-size: min(260px, 34dvh);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  height: 100dvh;
+  padding: 24px 4% 16px;
+  background: #f4f8fb;
+  color: #0b1f33;
+  font-family: 'Season Mix', 'Season Sans', Season, 'Century Gothic', sans-serif;
+}
+
+.ask nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  font-size: clamp(0.8rem, 1.2vw, 1.1rem);
+}
+
+.ask-scroll {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  margin-top: 10px;
+  overflow-y: auto;
+  mask-image: linear-gradient(transparent, #000 16px); /* messages fade out under the nav */
+  scrollbar-width: thin;
+  scrollbar-color: #c3d3e0 transparent;
+}
+
+/* placed by top/size, not layout, so it can glide up and shrink when the chat starts */
+.ask-orb {
+  position: absolute;
+  top: var(--orb-top);
+  left: 50%;
+  width: var(--orb-size);
+  height: var(--orb-size);
+  translate: -50%;
+  pointer-events: none;
+  /* hides the square tint the orb canvas leaves on a light background */
+  mask-image: radial-gradient(closest-side, #000 86%, transparent);
+  transition: top 0.8s cubic-bezier(0.65, 0, 0.35, 1), width 0.8s cubic-bezier(0.65, 0, 0.35, 1), height 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.ask.started {
+  --orb-top: 16px;
+  --orb-size: 72px;
+}
+
+.ask-intro,
+.ask-log,
+.ask form {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 34rem;
+}
+
+.ask-intro {
+  margin: 0 auto;
+  padding-top: calc(var(--orb-top) + var(--orb-size));
+}
+
+.ask-intro p {
+  justify-content: center;
+  margin: 1rem 0 1.5rem;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  line-height: 1.25;
+}
+
+.ask-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.ask button,
+.ask textarea {
+  font: inherit;
+  color: inherit;
+}
+
+.ask button {
+  cursor: pointer;
+}
+
+.ask-suggestions button {
+  padding: 10px 16px;
+  border: 1px solid #c3d3e0;
+  border-radius: 999px;
+  background: none;
+  font-size: 0.9rem;
+}
+
+.ask-suggestions button:hover {
+  background: #e4eef6;
+}
+
+.ask-log {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  margin: 0 auto;
+  padding: 104px 0 1rem; /* room for the small orb */
+  animation: log-in 0.4s 0.4s ease both;
+}
+
+.ask-log > p {
+  scroll-margin-top: 20px;
+  max-width: 85%;
+  margin: 0;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ask-log .you {
+  align-self: flex-end;
+  padding: 8px 16px;
+  border-radius: 20px;
+  background: #0b1f33;
+  color: #f4f8fb;
+}
+
+.ask form {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  box-sizing: border-box;
+  margin-top: 16px;
+  padding: 8px;
+  border: 1px solid #8297aa;
+  border-radius: 28px;
+  background: #fff;
+}
+
+.ask form:focus-within {
+  border-color: #2f6fb0;
+  outline: 1px solid #2f6fb0;
+}
+
+.ask textarea {
+  flex: 1;
+  field-sizing: content; /* grows with the text where supported */
+  min-width: 0;
+  max-height: 8rem;
+  padding: 8px 12px;
+  border: 0;
+  outline: 0;
+  background: none;
+  line-height: 1.5;
+  resize: none;
+}
+
+.ask textarea::placeholder {
+  color: #5b6f82;
+}
+
+.ask form button {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: #0b1f33;
+  color: #fff;
+}
+
+.ask form button:disabled {
+  background: #c3d3e0;
+  cursor: default;
+}
+
+.ask-note {
+  margin-top: 10px;
+  color: #4d6277;
+  text-align: center;
+}
+
+/* components shown under an answer */
+.answer {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  animation: answer-in 0.5s ease both;
+}
+
+@keyframes log-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes answer-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.answer small,
+.answer dt {
+  color: #4d6277;
+  font-size: 0.85rem;
+}
+
+.answer a {
+  color: #235a92;
+}
+
+.answer-projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: 12px;
+}
+
+.answer-projects .spotlight-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  border-radius: 20px;
+}
+
+.answer-projects h2,
+.answer-projects p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.answer-projects h2 {
+  font-size: 1.1rem;
+}
+
+.answer-projects a {
+  margin-top: auto;
+  font-size: 0.9rem;
+}
+
+.answer-skills {
+  display: grid;
+  gap: 12px;
+}
+
+.answer-skills div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.answer-skills dt {
+  width: 5rem;
+}
+
+.answer-skills dd {
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #e0ecf5;
+  font-size: 0.9rem;
+}
+
+.answer-experience {
+  display: grid;
+  gap: 16px;
+  list-style: none;
+}
+
+.answer-experience li {
+  display: grid;
+}
+
+.answer-contact a {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: #0b1f33;
+  color: #f4f8fb;
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .answer,
+  .ask-log {
+    animation: none;
+  }
+
+  .ask-orb {
+    transition: none;
+  }
+}

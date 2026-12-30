@@ -1,0 +1,139 @@
+.hero {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  color: #fff;
+  font-family: 'Season Mix', 'Season Sans', Season, 'Century Gothic', sans-serif;
+  font-size: clamp(0.8rem, 1.2vw, 1.1rem);
+}
+
+.hero img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 75%;
+  filter: blur(2px) brightness(0.7);
+  transform: scale(1.02); /* hides the soft edges the blur leaves */
+}
+
+.hero nav,
+.hero footer {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero nav {
+  top: 24px;
+}
+
+.hero footer {
+  bottom: 24px;
+}
+
+nav a {
+  color: inherit;
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+nav .logo {
+  font-size: 2.2em;
+  line-height: 1;
+}
+
+.menu {
+  width: 1.6em;
+  height: 0.3em;
+  border-block: 2px solid;
+}
+
+.pair {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 5vw, 5rem);
+}
+
+.pair i {
+  width: clamp(2rem, 6vw, 6rem);
+  border-top: 1px solid;
+}
+
+.logo small {
+  margin-left: 0.08em;
+  font-size: 0.4em;
+}
+
+#about {
+  min-height: 100svh;
+  background: #f4f8fb; /* cold white */
+}
+
+#about {
+  position: relative;
+  z-index: 1;
+  view-timeline: --about;
+}
+
+/* wave: the middle leads, then it flattens as the section reaches the top */
+#about::before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: 0;
+  right: 0;
+  height: 15svh;
+  background: inherit;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  transform: scaleY(0);
+  transform-origin: bottom;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #about::before {
+    animation: wave linear both;
+    animation-timeline: --about;
+    animation-range: entry;
+  }
+}
+
+@keyframes wave {
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+#about {
+  display: grid;
+  place-items: center;
+  padding: 4rem 1.5rem;
+  box-sizing: border-box;
+  color: #0b1f33;
+  font-family: 'Season Mix', 'Season Sans', Season, 'Century Gothic', sans-serif;
+  text-align: left;
+}
+
+#about div {
+  max-width: 34rem;
+}
+
+#about h2 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+#about p {
+  margin: 0 0 1rem;
+  line-height: 1.7;
+}
